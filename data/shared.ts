@@ -69,14 +69,16 @@ export const projectBase = [
   {
     id: 7,
     slug: "al-ghannam-inventory-sales",
-    img: "/bg.png",
+    img: "/Alghnam_logo.jpg",
+    imageIsLogo: true,
     iconLists: ["/next.svg", "/re.svg", "/tailwind.svg"],
     tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Supabase"],
   },
   {
     id: 8,
     slug: "al-ghannam-company-website",
-    img: "/bg.png",
+    img: "/Alghnam_logo.jpg",
+    imageIsLogo: true,
     iconLists: ["/next.svg", "/re.svg", "/tailwind.svg"],
     tech: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Resend"],
     link: "https://alghnam.vercel.app/",

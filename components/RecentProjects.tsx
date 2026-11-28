@@ -42,7 +42,9 @@ const RecentProjects = ({
                   width={384}
                   height={216}
                   sizes="(max-width: 640px) 80vw, 384px"
-                  className="z-10 absolute bottom-0 w-full h-auto"
+                  className={item.imageIsLogo
+                    ? "z-10 absolute inset-0 w-full h-full object-contain bg-white"
+                    : "z-10 absolute bottom-0 w-full h-auto"}
                 />
               </div>
 

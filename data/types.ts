@@ -23,6 +23,7 @@ export type Project = {
   des: string;
   img: string;
   iconLists: string[];
+  imageIsLogo?: boolean;
   tech: string[];
   link?: string;
   adminLink?: string;

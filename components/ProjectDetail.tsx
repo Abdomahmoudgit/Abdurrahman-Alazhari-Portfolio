@@ -61,7 +61,7 @@ export default function ProjectDetail({
             height={675}
             priority
             sizes="(max-width: 896px) 100vw, 896px"
-            className="w-full h-auto max-h-[480px] object-contain"
+            className={`w-full h-auto max-h-[480px] object-contain ${project.imageIsLogo ? "bg-white" : ""}`}
           />
         </div>
 
