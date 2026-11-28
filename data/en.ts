@@ -14,6 +14,32 @@ import {
 // Same order as projectBase in data/shared.ts.
 const projectText = [
   {
+    title: "Al-Ghannam Inventory & Sales System",
+    des: "Arabic RTL dashboard for inventory, sales, invoices, and customer management.",
+    details: {
+      overview: "A responsive dashboard for managing stock movements, sales transactions, invoices, and customers.",
+      role: "I built reusable components, interactive tables, and forms, and integrated Supabase services using AI-assisted backend development.",
+      features: [
+        "Inventory, sales, and customer management",
+        "Excel import and export",
+        "PDF invoice generation",
+      ],
+    },
+  },
+  {
+    title: "Al-Ghannam — Company Website & Admin Dashboard",
+    des: "Arabic RTL company website with a product catalog and an admin dashboard for incoming leads.",
+    details: {
+      overview: "The public website showcases products, services, and completed projects and lets visitors submit requests.",
+      role: "I built the public site and admin dashboard and integrated Supabase APIs and Resend email notifications.",
+      features: [
+        "Product catalogs, service pages, and project galleries",
+        "Interactive request forms with email notifications",
+        "Lead filters, status tracking, and WhatsApp contact links",
+      ],
+    },
+  },
+  {
     title: "Home Agent — Smart Home Company Platform",
     des: "Production Arabic (RTL) website for a smart-home installation company, with an admin dashboard that works as both a CMS and a sales CRM. Built with Next.js 15, TypeScript and Supabase.",
     details: {
@@ -35,7 +61,7 @@ const projectText = [
     details: {
       overview:
         "A management system for Al-Azhar University's student housing, built as my graduation project. It gives students, supervisors and admins their own dashboards to handle housing workflows, fully in Arabic.",
-      role: "I built the entire frontend: the architecture, reusable components, role-based dashboards and the API integration.",
+      role: "I led frontend development, coordinated tasks, reviewed code, and contributed to the role-based dashboard and REST API integration.",
       features: [
         "Role-based dashboards for Students, Supervisors and Admins",
         "Full Arabic right-to-left (RTL) interface",
@@ -142,7 +168,7 @@ const en: Content = {
     themeToLight: "Switch to light mode",
     themeToDark: "Switch to dark mode",
     heroGreeting: "Hi! I'm Abdurrahman Al-Azhari, a professional",
-    heroTyped: ["React.js Developer.", "Next.js Developer.", "Full-Stack Developer.", "Computer Engineer."],
+    heroTyped: ["Frontend Engineer.", "React.js Developer.", "Next.js Developer.", "Computer Engineer."],
     heroTagline: "React.js · Next.js · TypeScript · Supabase",
     heroHeadline: "Building modern, responsive, and interactive user interfaces.",
     heroHeadlineAccentFrom: 4,
@@ -153,6 +179,7 @@ const en: Content = {
     stackLeft: ["TypeScript", "Vitest", "Playwright"],
     stackRight: ["Zod", "Supabase", "Cloudflare"],
     liveSite: "Live Site",
+    adminDashboard: "Admin Dashboard",
     github: "GitHub",
     details: "Details",
     backToProjects: "Back to projects",
@@ -207,7 +234,7 @@ const en: Content = {
   cv: {
     title: "Frontend Engineer | React.js & Next.js",
     summary:
-      "Frontend Engineer with hands-on experience building production web applications using React.js and Next.js. Skilled in developing reusable dashboard interfaces, integrating REST/GraphQL APIs, and managing server and client state with React Query and Redux Toolkit. Recently shipped a full-stack platform with Next.js 15, Supabase and Cloudflare. Focused on maintainable UI architecture, responsive design, testing and frontend performance.",
+      "Frontend Engineer specializing in React.js, Next.js, and TypeScript, with experience building production-ready web applications, dashboards, and Arabic RTL interfaces. I integrate REST and GraphQL APIs, manage server state with React Query, and manage application state with Redux Toolkit. I focus on scalable frontend architecture, reusable UI components, and performance optimization.",
     location: "Cairo, Egypt",
     labels: {
       summary: "Summary",
@@ -282,10 +309,10 @@ const en: Content = {
   workExperience: [
     {
       id: 5,
-      title: "Full-Stack Next.js Developer (Freelance)",
-      company: "Home Agent – Fayoum, Egypt",
-      period: "Oct 2026 – Nov 2026",
-      desc: "Built and shipped homeagenteg.com, a production Arabic (RTL) website for a smart-home company, plus an admin dashboard that works as a CMS and a lead CRM with a 9-stage sales pipeline and conversion reports. Implemented role-based access with Supabase Auth and Row Level Security, Telegram and email lead alerts, and Vitest + Playwright tests; deployed on Cloudflare Workers.",
+      title: "Freelance Frontend Developer",
+      company: "Home Agent Smart Home Systems – Fayoum, Egypt (Remote)",
+      period: "Sep 2026 – Nov 2026",
+      desc: "Built a responsive Arabic RTL website with Next.js 15, React 19, and TypeScript, including a product catalog, booking, and an interactive smart-home demo. Developed a CMS and a CRM with a 9-stage sales pipeline, filters, and reports. Integrated Supabase APIs and authentication, built reusable UI components, and used AI-assisted workflows for backend development and frontend testing.",
       thumbnail: experienceThumbnails[0],
     },
     {

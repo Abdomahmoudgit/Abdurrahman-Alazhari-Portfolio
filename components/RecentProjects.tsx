@@ -31,7 +31,7 @@ const RecentProjects = ({
             className="lg:min-h-[32.5rem] h-[25rem] flex items-center justify-center sm:w-96 w-[80vw]"
             key={item.id}
           >
-            <PinContainer title={item.link} href={item.link}>
+            <PinContainer title={item.link ?? item.title} href={item.link ?? `${base}/projects/${item.slug}`}>
               <div className="relative flex items-center justify-center sm:w-96 w-[80vw] overflow-hidden h-[20vh] lg:h-[30vh] mb-10">
                 <div className="relative w-full h-full overflow-hidden lg:rounded-3xl bg-[#13162D]">
                   <Image src="/bg.png" alt="" fill sizes="384px" className="object-cover" />
@@ -89,16 +89,18 @@ const RecentProjects = ({
                       <span className="hidden sm:inline">{ui.github}</span>
                     </a>
                   )}
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className={`${linkClass} text-purple hover:opacity-80`}
-                  >
-                    {ui.liveSite}
-                    <FaLocationArrow className="h-3 w-3 rtl:-scale-x-100" />
-                  </a>
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className={`${linkClass} text-purple hover:opacity-80`}
+                    >
+                      {ui.liveSite}
+                      <FaLocationArrow className="h-3 w-3 rtl:-scale-x-100" />
+                    </a>
+                  )}
                 </div>
               </div>
             </PinContainer>

@@ -67,6 +67,22 @@ export const gridLayout = {
  */
 export const projectBase = [
   {
+    id: 7,
+    slug: "al-ghannam-inventory-sales",
+    img: "/bg.png",
+    iconLists: ["/next.svg", "/re.svg", "/tailwind.svg"],
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Supabase"],
+  },
+  {
+    id: 8,
+    slug: "al-ghannam-company-website",
+    img: "/bg.png",
+    iconLists: ["/next.svg", "/re.svg", "/tailwind.svg"],
+    tech: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Resend"],
+    link: "https://alghnam.vercel.app/",
+    adminLink: "https://alghnam.vercel.app/admin/login",
+  },
+  {
     id: 6,
     slug: "home-agent-platform",
     img: "/HomeAgent.webp",
@@ -94,6 +110,7 @@ export const projectBase = [
     iconLists: ["/re.svg", "/redux.svg", "/bootstrap.svg"],
     tech: ["React.js", "Redux Toolkit", "React Query", "Bootstrap"],
     link: "https://e3maralazhar.vercel.app/",
+    github: "https://github.com/AbdallahSamir11/UniHousing",
   },
   {
     id: 2,
@@ -110,6 +127,7 @@ export const projectBase = [
     iconLists: ["/next.svg", "/re.svg", "/scss.svg"],
     tech: ["Next.js", "SEO", "Responsive Design"],
     link: "https://hamadasoliman.vercel.app/",
+    github: "https://github.com/Abdomahmoudgit/Dr.HamadaSoliman",
   },
   {
     id: 4,
@@ -176,16 +194,12 @@ export const skillItems = {
     "GraphQL",
     "React Hook Form",
     "Zod",
-    "Supabase",
-    "PostgreSQL",
+    "Supabase Integration",
   ],
   tools: [
     "Git",
     "GitHub",
     "Vite",
-    "Vitest",
-    "Playwright",
-    "Cloudflare Workers",
     "Postman",
     "Swagger",
     "Figma",

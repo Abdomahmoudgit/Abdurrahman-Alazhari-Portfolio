@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaArrowLeft, FaArrowRight, FaGithub, FaLocationArrow } from "react-icons/fa6";
+import { FaArrowLeft, FaArrowRight, FaGithub, FaLocationArrow, FaTableColumns } from "react-icons/fa6";
 
 import type { Content, Project } from "@/data";
 import ChatWidgetLoader from "./ChatWidgetLoader";
@@ -65,24 +65,37 @@ export default function ProjectDetail({
           />
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row gap-4">
-          <MagicButton
-            title={ui.liveSite}
-            icon={<FaLocationArrow className="rtl:-scale-x-100" />}
-            position="right"
-            href={project.link}
-            newTab
-          />
-          {project.github && (
-            <MagicButton
-              title={ui.github}
-              icon={<FaGithub />}
-              position="left"
-              href={project.github}
-              newTab
-            />
-          )}
-        </div>
+        {(project.link || project.adminLink || project.github) && (
+          <div className="mt-8 flex flex-col sm:flex-row gap-4">
+            {project.link && (
+              <MagicButton
+                title={ui.liveSite}
+                icon={<FaLocationArrow className="rtl:-scale-x-100" />}
+                position="right"
+                href={project.link}
+                newTab
+              />
+            )}
+            {project.adminLink && (
+              <MagicButton
+                title={ui.adminDashboard}
+                icon={<FaTableColumns />}
+                position="right"
+                href={project.adminLink}
+                newTab
+              />
+            )}
+            {project.github && (
+              <MagicButton
+                title={ui.github}
+                icon={<FaGithub />}
+                position="left"
+                href={project.github}
+                newTab
+              />
+            )}
+          </div>
+        )}
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           <section className="md:col-span-2 rounded-3xl border border-line/10 p-6 md:p-8 card-surface">

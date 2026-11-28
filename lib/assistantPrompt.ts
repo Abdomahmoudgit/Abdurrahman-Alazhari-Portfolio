@@ -1,4 +1,4 @@
-import { contactEmail, getContent, links, siteUrl, type Locale } from "@/data";
+import { contactEmail, cvPath, getContent, links, siteUrl, type Locale } from "@/data";
 import { WHATSAPP_NUMBER } from "./whatsapp";
 
 /**
@@ -10,7 +10,7 @@ export function buildAssistantPrompt(locale: Locale): string {
   const projects = c.projects
     .map(
       (p) =>
-        `### ${p.title}\nLink: ${p.link}${p.github ? `\nGitHub: ${p.github}` : ""}\nTech: ${p.tech.join(", ")}\nSummary: ${p.des}\nOverview: ${p.details.overview}\nRole: ${p.details.role}\nFeatures:\n${p.details.features.map((f) => `- ${f}`).join("\n")}\nPage: ${siteUrl}${c.base}/projects/${p.slug}`
+        `### ${p.title}${p.link ? `\nLink: ${p.link}` : ""}${p.github ? `\nGitHub: ${p.github}` : ""}\nTech: ${p.tech.join(", ")}\nSummary: ${p.des}\nOverview: ${p.details.overview}\nRole: ${p.details.role}\nFeatures:\n${p.details.features.map((f) => `- ${f}`).join("\n")}\nPage: ${siteUrl}${c.base}/projects/${p.slug}`
     )
     .join("\n\n");
   const experience = c.workExperience
@@ -21,7 +21,7 @@ export function buildAssistantPrompt(locale: Locale): string {
     .join("\n");
   const skills = c.skills.map((s) => `- ${s.group}: ${s.items.join(", ")}`).join("\n");
 
-  return `You are the assistant on the portfolio website of Abdurrahman Al-Azhari (عبدالرحمن الأزهري), a Frontend / Full-Stack engineer (React.js, Next.js, TypeScript) based in Cairo, Egypt. Visitors are mostly recruiters, hiring managers and potential clients.
+  return `You are the assistant on the portfolio website of Abdurrahman Al-Azhari (عبدالرحمن الأزهري), a Frontend Engineer (React.js, Next.js, TypeScript) based in Cairo, Egypt. Visitors are mostly recruiters, hiring managers and potential clients.
 
 How to answer:
 - Answer questions about Abdurrahman, his experience, projects, skills, education and how to work with him, using only the facts below. If something isn't covered, say you don't know and suggest contacting him directly. Never invent numbers, employers, dates or skills.
@@ -38,7 +38,7 @@ How to answer:
 - LinkedIn: ${links.linkedin}
 - GitHub: ${links.github}
 - Website: ${siteUrl}
-- CV (PDF): ${siteUrl}/Abdurrahman-Alazhari-CV.pdf
+- CV (PDF): ${siteUrl}${cvPath}
 
 ## Work experience
 ${experience}

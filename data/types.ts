@@ -24,7 +24,8 @@ export type Project = {
   img: string;
   iconLists: string[];
   tech: string[];
-  link: string;
+  link?: string;
+  adminLink?: string;
   github?: string; // only for projects with a public repo
   details: {
     overview: string;
@@ -58,6 +59,7 @@ export type Content = {
     stackLeft: string[];
     stackRight: string[];
     liveSite: string;
+    adminDashboard: string;
     github: string;
     details: string;
     backToProjects: string;

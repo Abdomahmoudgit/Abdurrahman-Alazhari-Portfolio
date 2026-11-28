@@ -6,6 +6,13 @@ import { contactEmail, cvPath, links, siteUrl } from "@/data/shared";
 import PrintButton from "./PrintButton";
 import ThemeToggle from "./ui/ThemeToggle";
 
+const cvProjectOrder = [
+  "university-housing-system",
+  "al-ghannam-inventory-sales",
+  "al-ghannam-company-website",
+  "hamada-soliman-campaign",
+];
+
 /**
  * Printable CV built from the same data as the site (/cv and /ar/cv).
  * On screen it follows the theme; when printed it's a plain white A4 page.
@@ -13,6 +20,10 @@ import ThemeToggle from "./ui/ThemeToggle";
 export default function CvPage({ content }: { content: Content }) {
   const { cv, base, ui } = content;
   const L = cv.labels;
+  const projects = cvProjectOrder.flatMap((slug) => {
+    const project = content.projects.find((item) => item.slug === slug);
+    return project ? [project] : [];
+  });
   const contacts = [
     { label: contactEmail, href: `mailto:${contactEmail}` },
     { label: "+20 109 566 4239", href: links.whatsapp },
@@ -82,7 +93,7 @@ export default function CvPage({ content }: { content: Content }) {
         </Section>
 
         <Section title={L.projects}>
-          {content.projects.map((p) => (
+          {projects.map((p) => (
             <div key={p.slug} className="mb-5 last:mb-0 break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="font-bold">
@@ -90,9 +101,16 @@ export default function CvPage({ content }: { content: Content }) {
                     {p.title}
                   </a>
                 </h3>
-                <a href={p.link} className="text-sm text-fg-soft hover:text-purple print:text-black/70" dir="ltr">
-                  {p.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                </a>
+                {p.link && (
+                  <a href={p.link} className="text-sm text-fg-soft hover:text-purple print:text-black/70" dir="ltr">
+                    {p.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  </a>
+                )}
+                {p.adminLink && (
+                  <a href={p.adminLink} className="text-sm text-fg-soft hover:text-purple print:text-black/70">
+                    {ui.adminDashboard}
+                  </a>
+                )}
               </div>
               <p className="text-xs text-purple print:text-black/80 rtl:text-right" dir="ltr">
                 {p.tech.join(" · ")}
