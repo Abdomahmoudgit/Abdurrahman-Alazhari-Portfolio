@@ -53,15 +53,14 @@ export default function ProjectDetail({
           {project.des}
         </p>
 
-        <div className="mt-8 relative overflow-hidden rounded-3xl border border-line/10 bg-[#13162D]">
+        <div className={`mt-8 relative aspect-[4/3] sm:aspect-video max-h-[480px] overflow-hidden rounded-3xl border border-line/10 ${project.imageIsLogo ? "bg-white" : "bg-[#13162D]"}`}>
           <Image
             src={project.img}
             alt={project.title}
-            width={1200}
-            height={675}
+            fill
             priority
             sizes="(max-width: 896px) 100vw, 896px"
-            className={`w-full h-auto max-h-[480px] object-contain ${project.imageIsLogo ? "bg-white" : ""}`}
+            className="object-contain"
           />
         </div>
 

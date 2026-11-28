@@ -32,19 +32,16 @@ const RecentProjects = ({
             key={item.id}
           >
             <PinContainer title={item.link ?? item.title} href={item.link ?? `${base}/projects/${item.slug}`}>
-              <div className="relative flex items-center justify-center sm:w-96 w-[80vw] overflow-hidden h-[20vh] lg:h-[30vh] mb-10">
-                <div className="relative w-full h-full overflow-hidden lg:rounded-3xl bg-[#13162D]">
+              <div className={`relative aspect-video sm:w-96 w-[80vw] overflow-hidden rounded-xl lg:rounded-3xl mb-10 ${item.imageIsLogo ? "bg-white" : "bg-[#13162D]"}`}>
+                {!item.imageIsLogo && (
                   <Image src="/bg.png" alt="" fill sizes="384px" className="object-cover" />
-                </div>
+                )}
                 <Image
                   src={item.img}
                   alt={item.title}
-                  width={384}
-                  height={216}
+                  fill
                   sizes="(max-width: 640px) 80vw, 384px"
-                  className={item.imageIsLogo
-                    ? "z-10 absolute inset-0 w-full h-full object-contain bg-white"
-                    : "z-10 absolute bottom-0 w-full h-auto"}
+                  className="z-10 object-contain"
                 />
               </div>
 
